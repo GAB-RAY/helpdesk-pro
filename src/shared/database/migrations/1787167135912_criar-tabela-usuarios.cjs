@@ -14,20 +14,20 @@ const up = function(pgm) {
             type: "integer",
             primaryKey: true,
             generated: "BY DEFAULT AS IDENTITY"
-        }
+        },
 
         nome: {
            type: "varchar(150)",
            notNull: true
-        }
+        },
         email: {
           type:"varchar(150)",
           notNull: true,
           unique: true
-        }
+        },
 
         senha_hash : {
-          type: "varchar(100)",
+          type: "varchar(250)",
           notNull: true,
         }
 
