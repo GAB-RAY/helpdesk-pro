@@ -9,37 +9,67 @@ const shorthands = undefined;
  * @returns {Promise<void> | void}
  */
 const up = function(pgm) {
+
     pgm.createTable("usuarios", {
-        id: {
-            type: "integer",
-            primaryKey: true,
-            generated: "BY DEFAULT AS IDENTITY"
-        },
+
+        id: "id",
 
         nome: {
-           type: "varchar(150)",
-           notNull: true
-        },
-        email: {
-          type:"varchar(150)",
-          notNull: true,
-          unique: true
+            type: "varchar(150)",
+            notNull: true
         },
 
-        senha_hash : {
-          type: "varchar(250)",
-          notNull: true,
+        email: {
+            type: "varchar(150)",
+            notNull: true,
+            unique: true
+        },
+
+        senha_hash: {
+            type: "varchar(255)",
+            notNull: true
+        },
+
+        papel: {
+            type: "varchar(20)",
+            notNull: true,
+            default: "usuario"
+        },
+
+        ativo: {
+            type: "boolean",
+            notNull: true,
+            default: true
+        },
+
+        criado_em: {
+            type: "timestamptz",
+            notNull: true,
+            default: pgm.func("CURRENT_TIMESTAMP")
+        },
+
+        atualizado_em: {
+            type: "timestamptz",
+            notNull: true,
+            default: pgm.func("CURRENT_TIMESTAMP")
         }
 
-         
     });
+
+    pgm.addConstraint("usuarios", "usuarios_papel_check", {
+        check: "papel IN ('usuario', 'tecnico', 'admin')"
+    });
+
 };
+
 /**
  * @param pgm {import('node-pg-migrate').MigrationBuilder}
  * @param run {() => void | undefined}
  * @returns {Promise<void> | void}
  */
 const down = function(pgm) {
+
+    pgm.dropTable("usuarios");
 
 };
 

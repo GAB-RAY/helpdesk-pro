@@ -1,9 +1,17 @@
 const express = require ("express");
 const conexao = require("./shared/database/conexao");
+const tratamentoDeErros = require("./shared/middlewares/tratamentoDeErros");
+const usuarioRoutes = require("./modules/usuarios/usuarioRoutes");
+
 
 const app = express()
 
 app.use(express.json())
+
+app.use("/usuarios", usuarioRoutes);
+
+
+app.use(tratamentoDeErros);
 
 app.get("/health", function(req, res){
     res.status(200).json({status: "ok"});
